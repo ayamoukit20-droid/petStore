@@ -53,8 +53,10 @@
                 @csrf @method('PUT')
                 <select name="statut" class="w-full px-4 py-2.5 rounded-xl border border-gray-200 focus:ring-2 focus:ring-[#4A7C59]/30 mb-3">
                     <option value="en attente" {{ $order->statut=='en attente'?'selected':'' }}>En attente</option>
-                    <option value="expédiée" {{ $order->statut=='expédiée'?'selected':'' }}>Expediee</option>
-                    <option value="livrée" {{ $order->statut=='livrée'?'selected':'' }}>Livree</option>
+                    <option value="confirmée" {{ $order->statut=='confirmée'?'selected':'' }}>Confirmée</option>
+                    <option value="expédiée" {{ $order->statut=='expédiée'?'selected':'' }}>Expédiée</option>
+                    <option value="livrée" {{ $order->statut=='livrée'?'selected':'' }}>Livrée</option>
+                    <option value="annulée" {{ $order->statut=='annulée'?'selected':'' }}>Annulée</option>
                 </select>
                 <button class="w-full py-2.5 bg-[#4A7C59] text-white rounded-full font-bold hover:bg-[#3d6648] transition-all shadow-md"><i class="bi bi-check-lg mr-1"></i> Mettre a jour</button>
             </form>

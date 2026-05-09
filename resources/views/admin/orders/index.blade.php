@@ -27,8 +27,11 @@
                 <td class="px-5 py-3 font-bold text-[#4A7C59]">{{ number_format($order->total, 2) }} MAD</td>
                 <td class="px-5 py-3">
                     @if($order->statut == 'en attente')<span class="bg-yellow-100 text-yellow-700 px-2.5 py-0.5 rounded-full text-xs font-semibold"><i class="bi bi-clock mr-1"></i>En attente</span>
-                    @elseif($order->statut == 'expédiée')<span class="bg-blue-100 text-blue-700 px-2.5 py-0.5 rounded-full text-xs font-semibold"><i class="bi bi-truck mr-1"></i>Expediee</span>
-                    @else<span class="bg-green-100 text-green-700 px-2.5 py-0.5 rounded-full text-xs font-semibold"><i class="bi bi-check-circle mr-1"></i>Livree</span>@endif
+                    @elseif($order->statut == 'confirmée')<span class="bg-purple-100 text-purple-700 px-2.5 py-0.5 rounded-full text-xs font-semibold"><i class="bi bi-hand-thumbs-up mr-1"></i>Confirmée</span>
+                    @elseif($order->statut == 'expédiée')<span class="bg-blue-100 text-blue-700 px-2.5 py-0.5 rounded-full text-xs font-semibold"><i class="bi bi-truck mr-1"></i>Expédiée</span>
+                    @elseif($order->statut == 'livrée')<span class="bg-green-100 text-green-700 px-2.5 py-0.5 rounded-full text-xs font-semibold"><i class="bi bi-check-circle mr-1"></i>Livrée</span>
+                    @elseif($order->statut == 'annulée')<span class="bg-red-100 text-red-700 px-2.5 py-0.5 rounded-full text-xs font-semibold"><i class="bi bi-x-circle mr-1"></i>Annulée</span>
+                    @endif
                 </td>
                 <td class="px-5 py-3 text-right">
                     <a href="{{ route('admin.orders.show', $order) }}" class="inline-flex items-center px-3 py-1.5 bg-[#4A7C59]/10 text-[#4A7C59] rounded-lg text-xs font-semibold hover:bg-[#4A7C59] hover:text-white transition-all"><i class="bi bi-eye mr-1"></i> Details</a>

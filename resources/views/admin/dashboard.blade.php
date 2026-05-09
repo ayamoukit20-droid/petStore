@@ -7,7 +7,7 @@
         ['bi-box-seam', 'Produits en stock', $produitsEnStock, '#4A7C59', '#e8f5e9'],
         ['bi-receipt', 'Commandes', $totalCommandes, '#2563eb', '#dbeafe'],
         ['bi-people', 'Clients', $nombreClients, '#7c3aed', '#ede9fe'],
-        ['bi-currency-dollar', 'Chiffre d\'affaires', number_format($totalVentes, 2).' $', '#d97706', '#fef3c7'],
+        ['bi-wallet2', 'Chiffre d\'affaires', number_format($totalVentes, 2).' MAD', '#d97706', '#fef3c7'],
     ] as $s)
     <div class="bg-white rounded-2xl shadow-md p-5 border border-gray-100 hover:shadow-lg hover:-translate-y-1 transition-all duration-300">
         <div class="flex items-center justify-between">
@@ -67,8 +67,11 @@
                     <td class="py-2.5 font-semibold text-[#4A7C59]">{{ number_format($order->total, 2) }} MAD</td>
                     <td class="py-2.5">
                         @if($order->statut == 'en attente')<span class="bg-yellow-100 text-yellow-700 px-2 py-0.5 rounded-full text-xs font-semibold">En attente</span>
-                        @elseif($order->statut == 'expédiée')<span class="bg-blue-100 text-blue-700 px-2 py-0.5 rounded-full text-xs font-semibold">Expediee</span>
-                        @else<span class="bg-green-100 text-green-700 px-2 py-0.5 rounded-full text-xs font-semibold">Livree</span>@endif
+                        @elseif($order->statut == 'confirmée')<span class="bg-purple-100 text-purple-700 px-2 py-0.5 rounded-full text-xs font-semibold">Confirmée</span>
+                        @elseif($order->statut == 'expédiée')<span class="bg-blue-100 text-blue-700 px-2 py-0.5 rounded-full text-xs font-semibold">Expédiée</span>
+                        @elseif($order->statut == 'livrée')<span class="bg-green-100 text-green-700 px-2 py-0.5 rounded-full text-xs font-semibold">Livrée</span>
+                        @elseif($order->statut == 'annulée')<span class="bg-red-100 text-red-700 px-2 py-0.5 rounded-full text-xs font-semibold">Annulée</span>
+                        @endif
                     </td>
                 </tr>
                 @empty
@@ -105,11 +108,13 @@ document.addEventListener('DOMContentLoaded', function() {
     @php
         $labels = $ventesParMois->map(fn($v) => ['Jan','Fev','Mar','Avr','Mai','Jun','Jul','Aout','Sep','Oct','Nov','Dec'][$v->mois - 1] . ' ' . $v->annee)->values();
         $data = $ventesParMois->pluck('total_ventes')->values();
-        $statusArr = [
-            $commandesParStatut['en attente'] ?? 0,
-            $commandesParStatut['expédiée'] ?? 0,
-            $commandesParStatut['livrée'] ?? 0,
-        ];
+            $statusArr = [
+                $commandesParStatut['en attente'] ?? 0,
+                $commandesParStatut['confirmée'] ?? 0,
+                $commandesParStatut['expédiée'] ?? 0,
+                $commandesParStatut['livrée'] ?? 0,
+                $commandesParStatut['annulée'] ?? 0,
+            ];
     @endphp
 
     new Chart(document.getElementById('salesChart'), {
@@ -117,7 +122,7 @@ document.addEventListener('DOMContentLoaded', function() {
         data: {
             labels: {!! json_encode($labels) !!},
             datasets: [{
-                label: 'Ventes ($)',
+                label: 'Ventes (MAD)',
                 data: {!! json_encode($data) !!},
                 borderColor: '#4A7C59', backgroundColor: 'rgba(74,124,89,0.1)',
                 fill: true, tension: 0.4, borderWidth: 3, pointBackgroundColor: '#4A7C59', pointRadius: 5
@@ -129,8 +134,8 @@ document.addEventListener('DOMContentLoaded', function() {
     new Chart(document.getElementById('statusChart'), {
         type: 'doughnut',
         data: {
-            labels: ['En attente', 'Expediee', 'Livree'],
-            datasets: [{ data: {!! json_encode($statusArr) !!}, backgroundColor: ['#f59e0b','#3b82f6','#22c55e'], borderWidth: 0, hoverOffset: 8 }]
+            labels: ['En attente', 'Confirmée', 'Expédiée', 'Livrée', 'Annulée'],
+            datasets: [{ data: {!! json_encode($statusArr) !!}, backgroundColor: ['#f59e0b','#a855f7','#3b82f6','#22c55e','#ef4444'], borderWidth: 0, hoverOffset: 8 }]
         },
         options: { responsive: true, cutout: '65%', plugins: { legend: { position: 'bottom', labels: { padding: 20, usePointStyle: true, pointStyle: 'circle' } } } }
     });

@@ -29,7 +29,7 @@ class OrderController extends Controller
     public function update(Request $request, $id)
     {
         $request->validate([
-            'statut' => 'required|in:en attente,expédiée,livrée'
+            'statut' => 'required|in:en attente,confirmée,expédiée,livrée,annulée'
         ]);
 
         $order = Order::findOrFail($id);
